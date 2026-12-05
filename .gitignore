@@ -1,0 +1,24 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+secrets/
+passwords.txt
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.sql.gz
+*.sql.bak
+
+# Local OpenEMR data
+02-ehr-lab/mysql-data/
+02-ehr-lab/site-data/
+
+# macOS system files
+.DS_Store
+
+# Python generated files
+__pycache__/
+.venv/

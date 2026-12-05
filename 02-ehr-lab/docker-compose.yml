@@ -1,0 +1,41 @@
+
+services:
+  mysql:
+    image: mariadb:11.8
+    restart: unless-stopped
+    command: ['mariadbd', '--character-set-server=utf8mb4']
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - databasevolume:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 1m
+
+  openemr:
+    image: openemr/openemr:8.4.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+      - "127.0.0.1:8443:443"
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_ROOT_PASS: ${DB_ROOT_PASSWORD}
+      MYSQL_USER: openemr
+      MYSQL_PASS: ${DB_PASSWORD}
+      OE_USER: admin
+      OE_PASS: ${ADMIN_PASSWORD}
+    volumes:
+      - logvolume:/var/log
+      - sitevolume:/var/www/localhost/htdocs/openemr/sites
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  databasevolume:
+  sitevolume:
+  logvolume:

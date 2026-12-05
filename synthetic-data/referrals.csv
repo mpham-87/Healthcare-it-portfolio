@@ -1,0 +1,21 @@
+referral_id,patient_id,received_date,status,auth_expiry
+R001,P023,2026-11-16,open,2026-12-16
+R002,P022,2026-10-26,awaiting authorization,
+R003,P025,2026-10-18,authorized,2026-11-17
+R004,P028,2026-10-26,closed,2026-11-25
+R005,P013,2026-10-20,open,2026-12-19
+R006,P021,2026-10-09,awaiting authorization,
+R007,P006,2026-10-08,authorized,2026-12-07
+R008,P007,2026-10-21,closed,2027-01-19
+R009,P030,2026-11-15,open,2027-02-13
+R010,P021,2026-11-03,awaiting authorization,
+R011,P018,2026-10-24,authorized,2026-11-23
+R012,P015,2026-10-07,closed,2026-12-06
+R013,P030,2026-09-14,open,2026-10-14
+R014,P022,2026-10-14,awaiting authorization,
+R015,P027,2026-11-17,authorized,2026-12-17
+R016,P027,2026-11-20,closed,2027-01-19
+R017,P013,2026-10-21,open,2026-11-20
+R018,P007,2026-09-13,awaiting authorization,
+R019,P029,2026-10-15,authorized,2026-11-14
+R020,P021,2026-09-22,closed,2026-11-21
